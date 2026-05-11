@@ -1,0 +1,18 @@
+{
+  "name": "personal-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A dependency-free Pacific Impact Zone learning portfolio and digital diary.",
+  "scripts": {
+    "dev": "python3 -m http.server 4173",
+    "start": "python3 -m http.server 4173",
+    "build": "mkdir -p dist/src dist/public && cp index.html dist/ && cp src/main.js src/styles.css dist/src/ && cp public/favicon.svg public/site.webmanifest dist/public/"
+  },
+  "keywords": [
+    "portfolio",
+    "personal-website",
+    "static-site"
+  ],
+  "author": "Maile Look",
+  "license": "UNLICENSED"
+}

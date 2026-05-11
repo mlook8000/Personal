@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta
       name="description"
-      content="A polished personal portfolio website for strategy, product, design, and digital storytelling work."
+      content="A living portfolio and digital diary for technical growth, Mission Bridge ideas, and AI workflow concepts from Pacific Impact Zone work."
     >
     <meta name="theme-color" content="#0f172a">
-    <title>Maile Look | Portfolio</title>
+    <title>Maile Look | Pacific Impact Zone Portfolio</title>
     <link rel="icon" href="public/favicon.svg" type="image/svg+xml">
     <link rel="manifest" href="public/site.webmanifest">
     <link rel="stylesheet" href="src/styles.css">
@@ -31,10 +31,10 @@
         </button>
 
         <div class="nav-menu" id="site-menu" data-menu>
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-          <a href="#process">Process</a>
-          <a href="#contact">Contact</a>
+          <a href="#technical">Technical</a>
+          <a href="#mission">Mission</a>
+          <a href="#ideas">Ideas</a>
+          <a href="#diary">Diary</a>
           <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle color theme">
             <span class="theme-glyph" aria-hidden="true"></span>
           </button>
@@ -48,260 +48,273 @@
         <div class="hero-overlay" aria-hidden="true"></div>
 
         <div class="hero-inner">
-          <p class="eyebrow">Independent digital portfolio</p>
-          <h1 id="hero-title">Maile Look</h1>
+          <p class="eyebrow">Pacific Impact Zone learning portfolio</p>
+          <h1 id="hero-title">Skills, field notes, and future systems.</h1>
           <p class="hero-copy">
-            I shape useful digital experiences with a mix of product thinking,
-            visual craft, and crisp execution.
+            A living record of what I am learning through work: technical skills,
+            Mission Bridge thinking, and AI workflow ideas worth building next.
           </p>
 
           <div class="hero-actions" aria-label="Primary actions">
-            <a class="button button-primary" href="#work">View work</a>
-            <a class="button button-secondary" href="#contact">Start a project</a>
+            <a class="button button-primary" href="#technical">Explore skills</a>
+            <a class="button button-secondary" href="#diary">Add a note</a>
           </div>
 
           <div class="hero-meta" aria-label="Portfolio highlights">
-            <span>Strategy</span>
-            <span>Interface design</span>
-            <span>Frontend builds</span>
+            <span>Technical growth</span>
+            <span>Mission Bridge insights</span>
+            <span>AI workflow concepts</span>
           </div>
         </div>
       </section>
 
-      <section class="section-band intro-band" aria-label="Current focus">
+      <section class="section-band intro-band" aria-label="Portfolio purpose">
         <div class="section-inner intro-grid">
           <div>
-            <p class="eyebrow">Current focus</p>
-            <h2>Clear systems for ambitious ideas.</h2>
+            <p class="eyebrow">Working memory</p>
+            <h2>A place to capture what the work is teaching me.</h2>
           </div>
           <p>
-            Useful sites start with taste and constraints: what people need,
-            what the work needs to say, and what should happen when someone is
-            ready to act.
+            This portfolio is organized around three lanes: the technical skills
+            I am building, high-level military and mission ideas from Mission
+            Bridge work, and implementation concepts that could make company
+            workflows faster, clearer, and easier to repeat.
           </p>
         </div>
       </section>
 
-      <section class="section-band" id="work" aria-labelledby="work-title">
+      <section class="section-band" id="technical" aria-labelledby="technical-title">
         <div class="section-inner">
           <div class="section-heading">
-            <p class="eyebrow">Selected work</p>
-            <h2 id="work-title">Projects with momentum.</h2>
+            <p class="eyebrow">Section one</p>
+            <h2 id="technical-title">Technical skills acquired so far.</h2>
           </div>
 
-          <div class="filter-bar" role="tablist" aria-label="Filter projects">
-            <button class="filter-button is-active" type="button" data-filter="all" role="tab" aria-selected="true">
-              All
-            </button>
-            <button class="filter-button" type="button" data-filter="product" role="tab" aria-selected="false">
-              Product
-            </button>
-            <button class="filter-button" type="button" data-filter="brand" role="tab" aria-selected="false">
-              Brand
-            </button>
-            <button class="filter-button" type="button" data-filter="systems" role="tab" aria-selected="false">
-              Systems
-            </button>
-          </div>
-
-          <div class="project-grid" data-project-grid>
-            <article class="project-card" data-category="product">
+          <div class="project-grid knowledge-grid">
+            <article class="project-card knowledge-card">
               <canvas class="project-art" data-project-art="signal" aria-hidden="true"></canvas>
               <div class="project-content">
                 <div class="project-topline">
-                  <span>Product</span>
-                  <span>2026</span>
+                  <span>Web</span>
+                  <span>Build</span>
                 </div>
-                <h3>Signal Studio</h3>
+                <h3>Frontend development</h3>
                 <p>
-                  A focused dashboard concept for tracking goals, decisions,
-                  and next actions without burying the team in noise.
+                  Building responsive pages with HTML, CSS, JavaScript, browser
+                  assets, deployment scripts, and clean file organization.
                 </p>
-                <a href="#contact" aria-label="Discuss a product dashboard project">Discuss similar work</a>
+                <ul class="tag-list" aria-label="Frontend skill tags">
+                  <li>Static sites</li>
+                  <li>Responsive UI</li>
+                  <li>Deployment JSON</li>
+                </ul>
               </div>
             </article>
 
-            <article class="project-card" data-category="brand">
-              <canvas class="project-art" data-project-art="northstar" aria-hidden="true"></canvas>
-              <div class="project-content">
-                <div class="project-topline">
-                  <span>Brand</span>
-                  <span>2026</span>
-                </div>
-                <h3>Northstar Notes</h3>
-                <p>
-                  A flexible identity direction for a founder-led publication,
-                  tuned for trust, rhythm, and repeat reading.
-                </p>
-                <a href="#contact" aria-label="Discuss a brand system project">Discuss similar work</a>
-              </div>
-            </article>
-
-            <article class="project-card" data-category="systems">
-              <canvas class="project-art" data-project-art="atelier" aria-hidden="true"></canvas>
-              <div class="project-content">
-                <div class="project-topline">
-                  <span>Systems</span>
-                  <span>2026</span>
-                </div>
-                <h3>Atelier Kit</h3>
-                <p>
-                  A modular component language for repeatable launches, clean
-                  handoffs, and faster iteration across channels.
-                </p>
-                <a href="#contact" aria-label="Discuss a design system project">Discuss similar work</a>
-              </div>
-            </article>
-
-            <article class="project-card" data-category="product">
+            <article class="project-card knowledge-card">
               <canvas class="project-art" data-project-art="field" aria-hidden="true"></canvas>
               <div class="project-content">
                 <div class="project-topline">
-                  <span>Product</span>
-                  <span>2026</span>
+                  <span>Data</span>
+                  <span>Organize</span>
                 </div>
-                <h3>Field Desk</h3>
+                <h3>Information structure</h3>
                 <p>
-                  A lightweight planning surface for turning research fragments
-                  into practical decisions and launch-ready briefs.
+                  Turning scattered research, reports, and meeting notes into
+                  organized summaries that can be reviewed and acted on later.
                 </p>
-                <a href="#contact" aria-label="Discuss a planning tool project">Discuss similar work</a>
+                <ul class="tag-list" aria-label="Information skill tags">
+                  <li>Research notes</li>
+                  <li>Briefing structure</li>
+                  <li>Knowledge capture</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="project-card knowledge-card">
+              <canvas class="project-art" data-project-art="atelier" aria-hidden="true"></canvas>
+              <div class="project-content">
+                <div class="project-topline">
+                  <span>Ops</span>
+                  <span>Improve</span>
+                </div>
+                <h3>Workflow mapping</h3>
+                <p>
+                  Noticing repeated handoffs, manual steps, and bottlenecks that
+                  could become templates, automations, or lightweight tools.
+                </p>
+                <ul class="tag-list" aria-label="Workflow skill tags">
+                  <li>Process mapping</li>
+                  <li>Automation candidates</li>
+                  <li>Reusable templates</li>
+                </ul>
               </div>
             </article>
           </div>
-
-          <p class="filter-status" data-filter-status aria-live="polite"></p>
         </div>
       </section>
 
-      <section class="section-band muted-band" id="about" aria-labelledby="about-title">
-        <div class="section-inner about-layout">
+      <section class="section-band muted-band" id="mission" aria-labelledby="mission-title">
+        <div class="section-inner mission-layout">
           <div class="section-heading">
-            <p class="eyebrow">About</p>
-            <h2 id="about-title">Builder energy, editorial taste, practical delivery.</h2>
+            <p class="eyebrow">Section two</p>
+            <h2 id="mission-title">Mission Bridge and military idea notes.</h2>
           </div>
 
-          <div class="about-copy">
-            <p>
-              I help translate loose ideas into sharp digital systems: websites,
-              landing pages, product prototypes, brand foundations, and the
-              connective tissue that makes a project easier to ship.
-            </p>
-            <p>
-              The best work usually has three qualities: it is easy to navigate,
-              distinct enough to remember, and calm enough that people can use it
-              repeatedly without friction.
-            </p>
-          </div>
+          <div class="mission-stack">
+            <article class="mission-note">
+              <span class="note-index">01</span>
+              <div>
+                <h3>Mission translation</h3>
+                <p>
+                  Practice converting complex operational language into clear,
+                  usable takeaways for stakeholders who need context fast.
+                </p>
+              </div>
+            </article>
 
-          <div class="capability-grid" aria-label="Capabilities">
-            <article class="capability-card">
-              <h3>Strategy</h3>
-              <p>Positioning, audience clarity, launch plans, and content architecture.</p>
+            <article class="mission-note">
+              <span class="note-index">02</span>
+              <div>
+                <h3>Readiness and coordination</h3>
+                <p>
+                  Track how teams, timelines, constraints, and decision points
+                  connect across a mission-focused project or report.
+                </p>
+              </div>
             </article>
-            <article class="capability-card">
-              <h3>Design</h3>
-              <p>Responsive interfaces, visual systems, art direction, and interaction polish.</p>
-            </article>
-            <article class="capability-card">
-              <h3>Build</h3>
-              <p>Fast static sites, prototypes, frontend implementation, and content-ready pages.</p>
+
+            <article class="mission-note">
+              <span class="note-index">03</span>
+              <div>
+                <h3>Public-safe synthesis</h3>
+                <p>
+                  Capture high-level insights without exposing sensitive details,
+                  names, locations, proprietary methods, or restricted content.
+                </p>
+              </div>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="section-band" id="process" aria-labelledby="process-title">
-        <div class="section-inner process-layout">
+      <section class="section-band" id="ideas" aria-labelledby="ideas-title">
+        <div class="section-inner ideas-layout">
           <div class="section-heading">
-            <p class="eyebrow">Process</p>
-            <h2 id="process-title">A simple path from idea to launch.</h2>
+            <p class="eyebrow">Section three</p>
+            <h2 id="ideas-title">Ideas I want to implement.</h2>
           </div>
 
-          <ol class="process-list">
-            <li>
-              <span class="process-index">01</span>
-              <div>
-                <h3>Frame</h3>
-                <p>Define the audience, promise, constraints, and highest-value first release.</p>
+          <div class="idea-board">
+            <article class="idea-card is-featured">
+              <div class="project-topline">
+                <span>AI workflow</span>
+                <span>Priority</span>
               </div>
-            </li>
-            <li>
-              <span class="process-index">02</span>
-              <div>
-                <h3>Shape</h3>
-                <p>Turn the idea into flows, sections, visual direction, and reusable components.</p>
+              <h3>Company workflow automation layer</h3>
+              <p>
+                Build repeatable AI-assisted workflows that help draft summaries,
+                organize action items, convert reports into usable notes, and
+                reduce manual follow-up across the company.
+              </p>
+            </article>
+
+            <article class="idea-card">
+              <div class="project-topline">
+                <span>Knowledge</span>
+                <span>Next</span>
               </div>
-            </li>
-            <li>
-              <span class="process-index">03</span>
-              <div>
-                <h3>Ship</h3>
-                <p>Build the experience, test it across screen sizes, and leave room for growth.</p>
+              <h3>Mission Bridge report library</h3>
+              <p>
+                Create a searchable archive of public-safe report summaries,
+                lessons learned, recurring themes, and open questions.
+              </p>
+            </article>
+
+            <article class="idea-card">
+              <div class="project-topline">
+                <span>Ops</span>
+                <span>Template</span>
               </div>
-            </li>
-          </ol>
+              <h3>Brief-to-task converter</h3>
+              <p>
+                Turn meeting notes and report highlights into task lists,
+                owners, due dates, follow-up questions, and status updates.
+              </p>
+            </article>
+
+            <article class="idea-card">
+              <div class="project-topline">
+                <span>Personal</span>
+                <span>Reflect</span>
+              </div>
+              <h3>Learning timeline</h3>
+              <p>
+                Keep a dated record of new skills, technical wins, military
+                concepts, and implementation ideas to review over time.
+              </p>
+            </article>
+          </div>
         </div>
       </section>
 
-      <section class="section-band contact-band" id="contact" aria-labelledby="contact-title">
-        <div class="section-inner contact-layout">
+      <section class="section-band contact-band diary-band" id="diary" aria-labelledby="diary-title">
+        <div class="section-inner contact-layout diary-layout">
           <div class="contact-copy">
-            <p class="eyebrow">Contact</p>
-            <h2 id="contact-title">Bring a half-formed idea. I can work with that.</h2>
+            <p class="eyebrow">Digital diary</p>
+            <h2 id="diary-title">Capture the idea before it disappears.</h2>
             <p>
-              Tell me what you are making, what needs to happen next, and where
-              the project currently feels fuzzy.
+              Notes saved here stay in this browser with local storage. Use it
+              for quick reflections, public-safe Mission Bridge takeaways, and
+              AI workflow ideas you want to revisit.
             </p>
 
-            <div class="contact-actions">
-              <a class="button button-primary" href="mailto:hello@mailelook.dev" data-email-link>
-                Email directly
-              </a>
-              <button class="button button-secondary" type="button" data-copy-email>
-                Copy email
+            <div class="diary-tools">
+              <button class="button button-secondary" type="button" data-export-notes>
+                Export notes JSON
+              </button>
+              <button class="button button-secondary" type="button" data-clear-notes>
+                Clear notes
               </button>
             </div>
           </div>
 
-          <form class="contact-form" data-contact-form novalidate>
-            <div class="field-pair">
+          <div class="diary-panel">
+            <form class="contact-form diary-form" data-diary-form>
+              <div class="field-pair">
+                <label>
+                  Title
+                  <input type="text" name="title" autocomplete="off" required>
+                </label>
+                <label>
+                  Category
+                  <select name="category" required>
+                    <option value="Technical">Technical</option>
+                    <option value="Mission Bridge">Mission Bridge</option>
+                    <option value="Implementation idea">Implementation idea</option>
+                    <option value="AI workflow">AI workflow</option>
+                  </select>
+                </label>
+              </div>
+
               <label>
-                Name
-                <input type="text" name="name" autocomplete="name" required>
+                Note
+                <textarea name="note" rows="5" required></textarea>
               </label>
-              <label>
-                Email
-                <input type="email" name="email" autocomplete="email" required>
-              </label>
-            </div>
 
-            <label>
-              Project type
-              <select name="projectType" required>
-                <option value="">Choose one</option>
-                <option>Website</option>
-                <option>Product prototype</option>
-                <option>Brand system</option>
-                <option>Something else</option>
-              </select>
-            </label>
+              <button class="button button-primary form-submit" type="submit">Save note</button>
+              <p class="form-status" data-diary-status aria-live="polite"></p>
+            </form>
 
-            <label>
-              Message
-              <textarea name="message" rows="5" required></textarea>
-            </label>
-
-            <button class="button button-primary form-submit" type="submit">Prepare email</button>
-            <p class="form-status" data-form-status aria-live="polite"></p>
-          </form>
+            <div class="diary-entries" data-diary-entries aria-live="polite"></div>
+          </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="section-inner footer-inner">
-        <p>&copy; <span data-year></span> Maile Look. Built for the web.</p>
+        <p>&copy; <span data-year></span> Maile Look. Built as a living work diary.</p>
         <a href="#top">Back to top</a>
       </div>
     </footer>

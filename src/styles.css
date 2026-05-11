@@ -418,15 +418,15 @@ h3 {
   font-size: clamp(1rem, 2vw, 1.18rem);
 }
 
-#work,
-#about,
-#process,
-#contact {
+#technical,
+#mission,
+#ideas,
+#diary {
   scroll-margin-top: calc(var(--header-height) + 1rem);
 }
 
-#work,
-#process {
+#technical,
+#ideas {
   padding: clamp(4rem, 9vw, 8rem) 0;
 }
 
@@ -469,6 +469,10 @@ h3 {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;
+}
+
+.knowledge-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .project-card {
@@ -522,6 +526,29 @@ h3 {
   font-weight: 900;
 }
 
+.knowledge-card .project-content {
+  min-height: 310px;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag-list li {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  color: var(--ink);
+  padding: 0.32rem 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 850;
+}
+
 .project-topline {
   display: flex;
   justify-content: space-between;
@@ -541,6 +568,72 @@ h3 {
 .muted-band {
   border-block: 1px solid var(--line);
   background: var(--surface-soft);
+}
+
+.mission-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  padding: clamp(4rem, 9vw, 8rem) 0;
+}
+
+.mission-stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.mission-note {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 1.1rem;
+}
+
+.note-index {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.78rem;
+  font-weight: 950;
+}
+
+.mission-note p,
+.idea-card p {
+  margin: 0.7rem 0 0;
+  color: var(--ink-muted);
+}
+
+.ideas-layout {
+  display: grid;
+  gap: clamp(1.8rem, 5vw, 3.2rem);
+}
+
+.idea-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.idea-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 1.1rem;
+  box-shadow: 0 12px 34px rgba(23, 33, 31, 0.08);
+}
+
+.idea-card.is-featured {
+  grid-column: span 2;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--accent) 16%, transparent), transparent 46%),
+    var(--surface);
 }
 
 .about-layout {
@@ -645,6 +738,18 @@ h3 {
   margin-top: 1.5rem;
 }
 
+.diary-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.diary-panel {
+  display: grid;
+  gap: 1rem;
+}
+
 .contact-form {
   display: grid;
   gap: 1rem;
@@ -711,6 +816,60 @@ textarea:user-invalid {
   color: color-mix(in srgb, var(--bg) 82%, transparent);
 }
 
+.diary-entries {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.diary-entry,
+.empty-state {
+  border: 1px solid rgba(255, 250, 244, 0.18);
+  border-radius: var(--radius);
+  background: rgba(255, 250, 244, 0.08);
+  padding: 1rem;
+}
+
+.empty-state {
+  margin: 0;
+  color: color-mix(in srgb, var(--bg) 78%, transparent);
+}
+
+.diary-entry {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.diary-entry h3,
+.diary-entry p {
+  margin: 0;
+}
+
+.diary-entry p {
+  color: color-mix(in srgb, var(--bg) 80%, transparent);
+}
+
+.diary-entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: #72eadf;
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.entry-delete {
+  justify-self: start;
+  border: 1px solid rgba(255, 250, 244, 0.22);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--bg);
+  padding: 0.4rem 0.62rem;
+  font-size: 0.84rem;
+  font-weight: 850;
+}
+
 .site-footer {
   border-top: 1px solid var(--line);
   background: var(--surface);
@@ -736,19 +895,27 @@ textarea:user-invalid {
 
 @media (max-width: 980px) {
   .project-grid,
-  .capability-grid {
+  .capability-grid,
+  .knowledge-grid,
+  .idea-board {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .about-layout,
   .process-layout,
-  .contact-layout {
+  .contact-layout,
+  .mission-layout {
     grid-template-columns: 1fr;
   }
 
   .about-layout .section-heading,
-  .process-layout .section-heading {
+  .process-layout .section-heading,
+  .mission-layout .section-heading {
     margin-bottom: 0;
+  }
+
+  .idea-card.is-featured {
+    grid-column: span 2;
   }
 }
 
@@ -816,8 +983,14 @@ textarea:user-invalid {
   }
 
   .project-grid,
-  .capability-grid {
+  .capability-grid,
+  .knowledge-grid,
+  .idea-board {
     grid-template-columns: 1fr;
+  }
+
+  .idea-card.is-featured {
+    grid-column: auto;
   }
 
   .project-art {

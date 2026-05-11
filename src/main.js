@@ -5,12 +5,11 @@ const navToggle = document.querySelector(".nav-toggle");
 const themeToggle = document.querySelector("[data-theme-toggle]");
 const yearTarget = document.querySelector("[data-year]");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const contactEmail = "hello@mailelook.dev";
+const diaryStorageKey = "pacificImpactZoneDiaryNotes";
 
 const storedTheme = localStorage.getItem("theme");
 const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 root.dataset.theme = storedTheme || systemTheme;
-
 yearTarget.textContent = new Date().getFullYear();
 
 function updateHeader() {
@@ -71,34 +70,6 @@ const sectionObserver = new IntersectionObserver(
 
 sections.forEach((section) => sectionObserver.observe(section));
 
-const filterButtons = [...document.querySelectorAll("[data-filter]")];
-const projectCards = [...document.querySelectorAll(".project-card")];
-const filterStatus = document.querySelector("[data-filter-status]");
-
-function filterProjects(filter) {
-  let visibleCount = 0;
-
-  projectCards.forEach((card) => {
-    const shouldShow = filter === "all" || card.dataset.category === filter;
-    card.hidden = !shouldShow;
-    if (shouldShow) visibleCount += 1;
-  });
-
-  filterButtons.forEach((button) => {
-    const isActive = button.dataset.filter === filter;
-    button.classList.toggle("is-active", isActive);
-    button.setAttribute("aria-selected", String(isActive));
-  });
-
-  filterStatus.textContent = `${visibleCount} project${visibleCount === 1 ? "" : "s"} shown.`;
-}
-
-filterButtons.forEach((button) => {
-  button.addEventListener("click", () => filterProjects(button.dataset.filter));
-});
-
-filterProjects("all");
-
 const heroCanvas = document.querySelector("[data-hero-canvas]");
 const hero = heroCanvas.closest(".hero");
 const heroContext = heroCanvas.getContext("2d");
@@ -127,23 +98,14 @@ function resizeHeroCanvas() {
 }
 
 function heroPalette() {
-  return root.dataset.theme === "dark"
-    ? {
-        bg: "#111111",
-        lines: "rgba(114, 234, 223, 0.18)",
-        teal: "#43d7c7",
-        coral: "#ff806d",
-        gold: "#f4c84f",
-        sky: "#75aef2",
-      }
-    : {
-        bg: "#151515",
-        lines: "rgba(114, 234, 223, 0.16)",
-        teal: "#43d7c7",
-        coral: "#ff806d",
-        gold: "#f4c84f",
-        sky: "#75aef2",
-      };
+  return {
+    bg: root.dataset.theme === "dark" ? "#111111" : "#151515",
+    lines: "rgba(114, 234, 223, 0.17)",
+    teal: "#43d7c7",
+    coral: "#ff806d",
+    gold: "#f4c84f",
+    sky: "#75aef2",
+  };
 }
 
 function drawRoundedRect(ctx, x, y, width, height, radius) {
@@ -212,8 +174,8 @@ function drawHeroScene(time = 0) {
   });
   heroContext.globalAlpha = 1;
 
-  const cardWidth = Math.min(380, heroWidth * 0.32);
-  const cardHeight = Math.min(230, heroHeight * 0.32);
+  const cardWidth = Math.min(400, heroWidth * 0.34);
+  const cardHeight = Math.min(250, heroHeight * 0.34);
   const cardX = heroWidth - cardWidth - Math.max(24, heroWidth * 0.08);
   const cardY = heroHeight * 0.28 + Math.sin(time * 0.0006) * 10;
 
@@ -229,12 +191,12 @@ function drawHeroScene(time = 0) {
 
   const colors = [palette.teal, palette.coral, palette.gold, palette.sky];
   colors.forEach((color, index) => {
-    const rowY = cardY + 42 + index * 38;
+    const rowY = cardY + 42 + index * 40;
     heroContext.fillStyle = color;
-    drawRoundedRect(heroContext, cardX + 30, rowY, 44 + index * 14, 10, 5);
+    drawRoundedRect(heroContext, cardX + 30, rowY, 52 + index * 16, 10, 5);
     heroContext.fill();
     heroContext.fillStyle = "rgba(255, 250, 244, 0.42)";
-    drawRoundedRect(heroContext, cardX + 96 + index * 8, rowY, cardWidth - 150 - index * 18, 10, 5);
+    drawRoundedRect(heroContext, cardX + 108 + index * 8, rowY, cardWidth - 164 - index * 18, 10, 5);
     heroContext.fill();
   });
 
@@ -288,13 +250,13 @@ function drawProjectArt(canvas) {
 
   const mode = canvas.dataset.projectArt;
   const dark = root.dataset.theme === "dark";
-  const base = dark ? "#191919" : "#fffaf4";
-  const ink = dark ? "#fbf6ee" : "#14213d";
-  const muted = dark ? "rgba(251, 246, 238, 0.18)" : "rgba(20, 33, 61, 0.12)";
+  const base = dark ? "#191919" : "#f7f8f4";
+  const ink = dark ? "#fbf6ee" : "#17211f";
+  const muted = dark ? "rgba(251, 246, 238, 0.18)" : "rgba(23, 33, 31, 0.12)";
   const colors = {
     signal: ["#43d7c7", "#f4c84f", "#ff806d"],
     northstar: ["#2e7dd1", "#ea5a47", "#e0a900"],
-    atelier: ["#0f9f8f", "#14213d", "#ea5a47"],
+    atelier: ["#0f9f8f", "#17211f", "#ea5a47"],
     field: ["#e0a900", "#0f9f8f", "#2e7dd1"],
   }[mode];
 
@@ -379,55 +341,141 @@ function drawAllProjectArt() {
 
 drawAllProjectArt();
 
-const contactForm = document.querySelector("[data-contact-form]");
-const formStatus = document.querySelector("[data-form-status]");
-const emailLink = document.querySelector("[data-email-link]");
-const copyEmail = document.querySelector("[data-copy-email]");
+const diaryForm = document.querySelector("[data-diary-form]");
+const diaryStatus = document.querySelector("[data-diary-status]");
+const diaryEntries = document.querySelector("[data-diary-entries]");
+const exportNotesButton = document.querySelector("[data-export-notes]");
+const clearNotesButton = document.querySelector("[data-clear-notes]");
 
-function buildMailto({ name, email, projectType, message }) {
-  const subject = encodeURIComponent(`Project inquiry from ${name}`);
-  const body = encodeURIComponent(
-    `Name: ${name}\nEmail: ${email}\nProject type: ${projectType}\n\n${message}`,
-  );
-  return `mailto:${contactEmail}?subject=${subject}&body=${body}`;
+function readDiaryNotes() {
+  try {
+    return JSON.parse(localStorage.getItem(diaryStorageKey)) || [];
+  } catch {
+    return [];
+  }
 }
 
-emailLink.href = `mailto:${contactEmail}`;
+function writeDiaryNotes(notes) {
+  localStorage.setItem(diaryStorageKey, JSON.stringify(notes));
+}
 
-copyEmail.addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(contactEmail);
-    copyEmail.textContent = "Copied";
-    setTimeout(() => {
-      copyEmail.textContent = "Copy email";
-    }, 1400);
-  } catch {
-    formStatus.textContent = contactEmail;
+function formatDate(isoDate) {
+  return new Intl.DateTimeFormat("en", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  }).format(new Date(isoDate));
+}
+
+function createNoteId() {
+  if (window.crypto?.randomUUID) {
+    return window.crypto.randomUUID();
   }
-});
+  return `note-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
 
-contactForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  formStatus.textContent = "";
+function renderDiaryNotes() {
+  const notes = readDiaryNotes();
+  diaryEntries.innerHTML = "";
 
-  if (!contactForm.checkValidity()) {
-    contactForm.reportValidity();
-    formStatus.textContent = "Please complete the required fields.";
+  if (notes.length === 0) {
+    const emptyState = document.createElement("p");
+    emptyState.className = "empty-state";
+    emptyState.textContent = "No notes yet. Add the first reflection when something clicks.";
+    diaryEntries.append(emptyState);
     return;
   }
 
-  const formData = new FormData(contactForm);
-  const payload = {
-    name: String(formData.get("name")).trim(),
-    email: String(formData.get("email")).trim(),
-    projectType: String(formData.get("projectType")).trim(),
-    message: String(formData.get("message")).trim(),
+  notes.forEach((note) => {
+    const entry = document.createElement("article");
+    entry.className = "diary-entry";
+
+    const meta = document.createElement("div");
+    meta.className = "diary-entry-meta";
+
+    const category = document.createElement("span");
+    category.textContent = note.category;
+
+    const date = document.createElement("time");
+    date.dateTime = note.createdAt;
+    date.textContent = formatDate(note.createdAt);
+
+    meta.append(category, date);
+
+    const title = document.createElement("h3");
+    title.textContent = note.title;
+
+    const body = document.createElement("p");
+    body.textContent = note.note;
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "entry-delete";
+    deleteButton.type = "button";
+    deleteButton.textContent = "Delete";
+    deleteButton.addEventListener("click", () => {
+      const remainingNotes = readDiaryNotes().filter((savedNote) => savedNote.id !== note.id);
+      writeDiaryNotes(remainingNotes);
+      diaryStatus.textContent = "Note deleted.";
+      renderDiaryNotes();
+    });
+
+    entry.append(meta, title, body, deleteButton);
+    diaryEntries.append(entry);
+  });
+}
+
+diaryForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  diaryStatus.textContent = "";
+
+  if (!diaryForm.checkValidity()) {
+    diaryForm.reportValidity();
+    diaryStatus.textContent = "Please add a title, category, and note.";
+    return;
+  }
+
+  const formData = new FormData(diaryForm);
+  const notes = readDiaryNotes();
+  const nextNote = {
+    id: createNoteId(),
+    title: String(formData.get("title")).trim(),
+    category: String(formData.get("category")).trim(),
+    note: String(formData.get("note")).trim(),
     createdAt: new Date().toISOString(),
   };
 
-  const mailto = buildMailto(payload);
-  localStorage.setItem("latestContactDraft", JSON.stringify(payload));
-  emailLink.href = mailto;
-  emailLink.focus();
-  formStatus.textContent = "Draft prepared. Use the email button to send it.";
+  if (!nextNote.title || !nextNote.note) {
+    diaryStatus.textContent = "Please add a title and note.";
+    return;
+  }
+
+  writeDiaryNotes([nextNote, ...notes]);
+  diaryForm.reset();
+  diaryStatus.textContent = "Saved to this browser.";
+  renderDiaryNotes();
 });
+
+exportNotesButton.addEventListener("click", () => {
+  const notes = readDiaryNotes();
+  const blob = new Blob([JSON.stringify(notes, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "pacific-impact-zone-diary.json";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
+  diaryStatus.textContent = "Notes exported as JSON.";
+});
+
+clearNotesButton.addEventListener("click", () => {
+  if (!confirm("Clear all diary notes saved in this browser?")) return;
+  writeDiaryNotes([]);
+  diaryStatus.textContent = "All notes cleared.";
+  renderDiaryNotes();
+});
+
+renderDiaryNotes();
