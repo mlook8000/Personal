@@ -1,0 +1,15 @@
+{
+  "name": "Maile Look Portfolio",
+  "short_name": "Maile Look",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#fffaf4",
+  "theme_color": "#14213d",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "64x64",
+      "type": "image/svg+xml"
+    }
+  ]
+}
